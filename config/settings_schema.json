@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Luminae theme settings",
+    "settings": [
+      {
+        "type": "range",
+        "id": "glass_intensity",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "default": 20,
+        "label": "Global glass intensity"
+      },
+      {
+        "type": "range",
+        "id": "blur_strength",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "default": 20,
+        "label": "Backdrop blur strength"
+      },
+      {
+        "type": "font_picker",
+        "id": "heading_font",
+        "label": "Heading font",
+        "default": "Inter"
+      },
+      {
+        "type": "font_picker",
+        "id": "body_font",
+        "label": "Body font",
+        "default": "Inter"
+      },
+      {
+        "type": "color",
+        "id": "accent_color",
+        "default": "#a78bfa",
+        "label": "Accent color"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_scroll_hint",
+        "default": true,
+        "label": "Show hero scroll hint"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Luminae global settings"
+      }
+    ]
+  }
+]

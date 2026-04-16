@@ -1,0 +1,12 @@
+{
+  "current": {
+    "settings": {
+      "glass_intensity": 20,
+      "blur_strength": 20,
+      "accent_color": "#a78bfa",
+      "heading_font": "Inter",
+      "body_font": "Inter",
+      "show_scroll_hint": true
+    }
+  }
+}

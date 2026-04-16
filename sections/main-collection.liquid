@@ -1,0 +1,44 @@
+<section class="section main-collection reveal-on-scroll section--{{ section.settings.color_scheme | default: 'light-glass' }} {% if section.settings.enable_shimmer %}shimmer-glass{% endif %}" data-section-id="{{ section.id }}" style="--section-padding-top: {{ section.settings.padding_top | default: 40 }}px; --section-padding-bottom: {{ section.settings.padding_bottom | default: 40 }}px; --glass-bg: {{ section.settings.glass_tint | default: '#ffffff' }}; --glass-bg-opacity: {{ section.settings.glass_opacity | divided_by: 100 }}; --glass-blur: {{ section.settings.glass_blur }}px">
+  <div class="page-shell main-collection-grid">
+    <div class="glass-panel collection-summary">
+      <h1>{{ collection.title }}</h1>
+      <p>{{ collection.description }}</p>
+    </div>
+    <div class="grid grid-3 collection-products">
+      {% for product in collection.products limit: 12 %}
+        <div class="glass-card product-card">
+          <a href="{{ product.url }}">
+            {% if product.featured_image %}
+              <img class="product-card__image" src="{{ product.featured_image | image_url: width: 900 }}" alt="{{ product.title }}" loading="lazy" />
+            {% endif %}
+            <p class="product-card__title">{{ product.title }}</p>
+            <p class="product-card__price">{{ product.price | money }}</p>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main collection",
+  "tag": "section",
+  "class": "section-main-collection",
+  "settings": [
+    { "type": "range", "id": "glass_blur", "label": "Glass blur", "unit": "px", "min": 8, "max": 40, "step": 2, "default": 20 },
+    { "type": "range", "id": "glass_opacity", "label": "Glass opacity %", "min": 2, "max": 20, "step": 1, "default": 8 },
+    { "type": "color", "id": "glass_tint", "default": "#ffffff", "label": "Glass tint color" },
+    { "type": "checkbox", "id": "enable_shimmer", "default": true, "label": "Enable shimmer effect" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "unit": "px", "min": 0, "max": 100, "step": 2, "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "unit": "px", "min": 0, "max": 100, "step": 2, "default": 40 },
+    { "type": "select", "id": "color_scheme", "label": "Color scheme", "options": [
+      { "value": "light-glass", "label": "Light glass" },
+      { "value": "dark-glass", "label": "Dark glass" },
+      { "value": "accent-glass", "label": "Accent glass" }
+    ], "default": "light-glass" }
+  ],
+  "blocks": [],
+  "presets": [{ "name": "Main collection" }]
+}
+{% endschema %}

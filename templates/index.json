@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "hero": { "type": "hero-fullbleed" },
+    "announcement": { "type": "announcement-bar" },
+    "collection_grid": { "type": "collection-grid" },
+    "featured_collection": { "type": "featured-collection" },
+    "testimonials": { "type": "testimonials" },
+    "newsletter": { "type": "newsletter" },
+    "footer": { "type": "footer" }
+  },
+  "order": ["announcement", "hero", "collection_grid", "featured_collection", "testimonials", "newsletter", "footer"]
+}

@@ -1,0 +1,40 @@
+<section class="section main-product section--{{ section.settings.color_scheme | default: 'light-glass' }} {% if section.settings.enable_shimmer %}shimmer-glass{% endif %}" data-section-id="{{ section.id }}" style="--section-padding-top: {{ section.settings.padding_top | default: 40 }}px; --section-padding-bottom: {{ section.settings.padding_bottom | default: 40 }}px; --glass-bg: {{ section.settings.glass_tint | default: '#ffffff' }}; --glass-bg-opacity: {{ section.settings.glass_opacity | divided_by: 100 }}; --glass-blur: {{ section.settings.glass_blur }}px">
+  <div class="page-shell main-product-grid reveal-on-scroll">
+    <div class="glass-panel product-media-panel">
+      {% section 'product-media-gallery' %}
+    </div>
+    <div class="main-product-copy glass-card">
+      <h1>{{ product.title }}</h1>
+      <p class="product-vendor">{{ product.vendor }}</p>
+      <div class="product-price">{% section 'price' %}</div>
+      <div class="product-description">{{ product.description }}</div>
+      <form method="post" action="/cart/add" class="product-form" data-quick-add>
+        <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+        <button class="glass-btn button-primary" type="submit">Add to cart</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main product",
+  "tag": "section",
+  "class": "section-main-product",
+  "settings": [
+    { "type": "range", "id": "glass_blur", "label": "Glass blur", "unit": "px", "min": 8, "max": 40, "step": 2, "default": 20 },
+    { "type": "range", "id": "glass_opacity", "label": "Glass opacity %", "min": 2, "max": 20, "step": 1, "default": 8 },
+    { "type": "color", "id": "glass_tint", "default": "#ffffff", "label": "Glass tint color" },
+    { "type": "checkbox", "id": "enable_shimmer", "default": true, "label": "Enable shimmer effect" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "unit": "px", "min": 0, "max": 100, "step": 2, "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "unit": "px", "min": 0, "max": 100, "step": 2, "default": 40 },
+    { "type": "select", "id": "color_scheme", "label": "Color scheme", "options": [
+      { "value": "light-glass", "label": "Light glass" },
+      { "value": "dark-glass", "label": "Dark glass" },
+      { "value": "accent-glass", "label": "Accent glass" }
+    ], "default": "light-glass" }
+  ],
+  "blocks": [],
+  "presets": [{ "name": "Main product" }]
+}
+{% endschema %}

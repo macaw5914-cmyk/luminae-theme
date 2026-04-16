@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "header": { "type": "header" },
+    "main_product": { "type": "main-product" },
+    "cart_notification": { "type": "cart-notification" },
+    "footer": { "type": "footer" }
+  },
+  "order": ["header", "main_product", "cart_notification", "footer"]
+}

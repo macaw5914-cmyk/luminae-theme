@@ -1,0 +1,13 @@
+<div class="product-media-gallery">
+  {% for media in product.media %}
+    <div class="media-slide">
+      {% if media.media_type == 'image' %}
+        <img src="{{ media.preview_image | image_url: width: 1600 }}" alt="{{ media.alt | escape }}" loading="lazy" />
+      {% elsif media.media_type == 'video' %}
+        <video controls muted preload="metadata">
+          <source src="{{ media.sources.first.url }}" type="video/mp4" />
+        </video>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>

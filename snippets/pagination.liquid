@@ -1,0 +1,8 @@
+<div class="pagination glass-panel">
+  {% if paginate.previous %}
+    <a class="glass-btn button-secondary" href="{{ paginate.previous.url }}">Previous</a>
+  {% endif %}
+  {% if paginate.next %}
+    <a class="glass-btn button-secondary" href="{{ paginate.next.url }}">Next</a>
+  {% endif %}
+</div>

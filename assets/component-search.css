@@ -1,0 +1,27 @@
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 15, 0.94);
+  z-index: 9998;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-overlay.is-open {
+  display: flex;
+}
+
+.search-overlay__panel {
+  width: min(900px, 100%);
+  padding: 2rem;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+.search-results {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}

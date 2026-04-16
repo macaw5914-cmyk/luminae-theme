@@ -1,0 +1,34 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content"
+    },
+    "sections": {
+      "announcement_bar": "Announcement bar",
+      "header": "Header",
+      "footer": "Footer",
+      "hero_fullbleed": "Hero full bleed",
+      "hero_split": "Hero split",
+      "collection_grid": "Collection grid",
+      "featured_product": "Featured product",
+      "featured_collection": "Featured collection",
+      "testimonials": "Testimonials",
+      "marquee_brands": "Marquee brands",
+      "newsletter": "Newsletter",
+      "rich_text": "Rich text",
+      "image_banner": "Image banner",
+      "collage": "Collage",
+      "multicolumn": "Multicolumn",
+      "slideshow": "Slideshow",
+      "video": "Video",
+      "contact_form": "Contact form",
+      "cart_notification": "Cart notification",
+      "main_product": "Main product",
+      "main_collection": "Main collection",
+      "main_cart": "Main cart",
+      "main_search": "Main search",
+      "main_blog": "Main blog",
+      "main_article": "Main article"
+    }
+  }
+}

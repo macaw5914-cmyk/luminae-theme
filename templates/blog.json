@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "header": { "type": "header" },
+    "main_blog": { "type": "main-blog" },
+    "footer": { "type": "footer" }
+  },
+  "order": ["header", "main_blog", "footer"]
+}

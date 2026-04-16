@@ -1,0 +1,85 @@
+<header class="glass-header section--{{ section.settings.color_scheme | default: 'light-glass' }} {% if section.settings.enable_shimmer %}shimmer-glass{% endif %}" data-header data-section-id="{{ section.id }}" style="--glass-bg: {{ section.settings.glass_tint | default: '#ffffff' }}; --glass-bg-opacity: {{ section.settings.glass_opacity | divided_by: 100 }}; --glass-blur: {{ section.settings.glass_blur }}px; backdrop-filter: blur({{ section.settings.glass_blur }}px) saturate(180%); -webkit-backdrop-filter: blur({{ section.settings.glass_blur }}px) saturate(180%); --section-padding-top: {{ section.settings.padding_top | default: 40 }}px; --section-padding-bottom: {{ section.settings.padding_bottom | default: 40 }}px">
+  <div class="page-shell header-shell">
+    <div class="header-logo">
+      {% if section.settings.logo != blank %}
+        <a href="/" class="header-logo-link">
+          <img src="{{ section.settings.logo | image_url: width: 220 }}" alt="{{ shop.name }}" loading="lazy" />
+        </a>
+      {% else %}
+        <a href="/" class="header-logo-text">{{ shop.name }}</a>
+      {% endif %}
+    </div>
+
+    <nav class="header-nav header-nav--{{ section.settings.nav_alignment }}" aria-label="Primary navigation">
+      {% if section.settings.menu != blank %}
+        {% assign menu = linklists[section.settings.menu] %}
+        <ul class="nav-list">
+          {% for link in menu.links %}
+            <li class="nav-item">
+              <a class="nav-link" href="{{ link.url }}">{{ link.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button" type="button" data-open-mobile-menu aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="icon-button header-cart-button" href="/cart" aria-label="Open cart" data-open-cart>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M6 6h15l-1.5 9h-12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="9" cy="20" r="1.5" fill="currentColor" />
+          <circle cx="18" cy="20" r="1.5" fill="currentColor" />
+        </svg>
+        {% if cart.item_count > 0 %}
+          <span class="cart-badge">{{ cart.item_count }}</span>
+        {% endif %}
+      </a>
+    </div>
+  </div>
+
+  <div class="mobile-menu" aria-hidden="true">
+    {% if section.settings.menu != blank %}
+      {% assign mobile_menu = linklists[section.settings.menu] %}
+      <ul class="mobile-nav-list">
+        {% for link in mobile_menu.links %}
+          <li><a class="mobile-nav-link" href="{{ link.url }}">{{ link.title }}</a></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "section",
+  "class": "section-header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "link_list", "id": "menu", "label": "Primary menu" },
+    { "type": "select", "id": "nav_alignment", "label": "Navigation alignment", "options": [
+      { "value": "left", "label": "Left" },
+      { "value": "center", "label": "Center" },
+      { "value": "right", "label": "Right" }
+    ], "default": "center" },
+    { "type": "range", "id": "glass_blur", "label": "Glass blur", "unit": "px", "min": 8, "max": 40, "step": 2, "default": 20 },
+    { "type": "range", "id": "glass_opacity", "label": "Glass opacity %", "min": 2, "max": 20, "step": 1, "default": 8 },
+    { "type": "color", "id": "glass_tint", "default": "#ffffff", "label": "Glass tint color" },
+    { "type": "checkbox", "id": "enable_shimmer", "default": true, "label": "Enable shimmer effect" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "unit": "px", "min": 0, "max": 100, "step": 2, "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "unit": "px", "min": 0, "max": 100, "step": 2, "default": 40 },
+    { "type": "select", "id": "color_scheme", "label": "Color scheme", "options": [
+      { "value": "light-glass", "label": "Light glass" },
+      { "value": "dark-glass", "label": "Dark glass" },
+      { "value": "accent-glass", "label": "Accent glass" }
+    ], "default": "light-glass" }
+  ],
+  "blocks": [],
+  "presets": [
+    { "name": "Header" }
+  ]
+}
+{% endschema %}

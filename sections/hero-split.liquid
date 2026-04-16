@@ -1,0 +1,46 @@
+<section class="hero-split section--{{ section.settings.color_scheme | default: 'light-glass' }} {% if section.settings.enable_shimmer %}shimmer-glass{% endif %}" data-section-id="{{ section.id }}" style="--section-padding-top: {{ section.settings.padding_top | default: 40 }}px; --section-padding-bottom: {{ section.settings.padding_bottom | default: 40 }}px; --glass-bg: {{ section.settings.glass_tint | default: '#ffffff' }}; --glass-bg-opacity: {{ section.settings.glass_opacity | divided_by: 100 }}; --glass-blur: {{ section.settings.glass_blur }}px">
+  <div class="page-shell hero-split-grid reveal-on-scroll">
+    <div class="hero-split-media glass-panel">
+      {% if section.settings.background_image != blank %}
+        <img src="{{ section.settings.background_image | image_url: width: 1600 }}" alt="{{ section.settings.heading | escape }}" loading="eager" />
+      {% endif %}
+    </div>
+    <div class="hero-split-copy glass-card">
+      <p class="showcase-badge">{{ section.settings.label }}</p>
+      <h2>{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.subheading }}</p>
+      {% if section.settings.cta_label != blank and section.settings.cta_link != blank %}
+        <a class="glass-btn button-primary" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero split",
+  "tag": "section",
+  "class": "section-hero-split",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Signature" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Elevate your brand with luminous design" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "A balanced split layout with glass panels and elegant hierarchy." },
+    { "type": "text", "id": "cta_label", "label": "CTA label", "default": "Discover now" },
+    { "type": "url", "id": "cta_link", "label": "CTA link", "default": "/collections/all" },
+    { "type": "image_picker", "id": "background_image", "label": "Background image" },
+    { "type": "range", "id": "glass_blur", "label": "Glass blur", "unit": "px", "min": 8, "max": 40, "step": 2, "default": 20 },
+    { "type": "range", "id": "glass_opacity", "label": "Glass opacity %", "min": 2, "max": 20, "step": 1, "default": 8 },
+    { "type": "color", "id": "glass_tint", "default": "#ffffff", "label": "Glass tint color" },
+    { "type": "checkbox", "id": "enable_shimmer", "default": true, "label": "Enable shimmer effect" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "unit": "px", "min": 0, "max": 100, "step": 2, "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "unit": "px", "min": 0, "max": 100, "step": 2, "default": 40 },
+    { "type": "select", "id": "color_scheme", "label": "Color scheme", "options": [
+      { "value": "light-glass", "label": "Light glass" },
+      { "value": "dark-glass", "label": "Dark glass" },
+      { "value": "accent-glass", "label": "Accent glass" }
+    ], "default": "light-glass" }
+  ],
+  "blocks": [],
+  "presets": [ { "name": "Hero split" } ]
+}
+{% endschema %}

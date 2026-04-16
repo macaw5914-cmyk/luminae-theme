@@ -1,0 +1,32 @@
+<section class="section main-article reveal-on-scroll section--{{ section.settings.color_scheme | default: 'light-glass' }} {% if section.settings.enable_shimmer %}shimmer-glass{% endif %}" data-section-id="{{ section.id }}" style="--section-padding-top: {{ section.settings.padding_top | default: 40 }}px; --section-padding-bottom: {{ section.settings.padding_bottom | default: 40 }}px; --glass-bg: {{ section.settings.glass_tint | default: '#ffffff' }}; --glass-bg-opacity: {{ section.settings.glass_opacity | divided_by: 100 }}; --glass-blur: {{ section.settings.glass_blur }}px">
+  <div class="page-shell article-layout glass-panel">
+    <article class="glass-card article-card">
+      <h1>{{ article.title }}</h1>
+      <p class="article-meta">{{ article.published_at | date: "%B %d, %Y" }} • {{ article.author }}</p>
+      <div class="article-content">{{ article.content }}</div>
+    </article>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main article",
+  "tag": "section",
+  "class": "section-main-article",
+  "settings": [
+    { "type": "range", "id": "glass_blur", "label": "Glass blur", "unit": "px", "min": 8, "max": 40, "step": 2, "default": 20 },
+    { "type": "range", "id": "glass_opacity", "label": "Glass opacity %", "min": 2, "max": 20, "step": 1, "default": 8 },
+    { "type": "color", "id": "glass_tint", "default": "#ffffff", "label": "Glass tint color" },
+    { "type": "checkbox", "id": "enable_shimmer", "default": true, "label": "Enable shimmer effect" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "unit": "px", "min": 0, "max": 100, "step": 2, "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "unit": "px", "min": 0, "max": 100, "step": 2, "default": 40 },
+    { "type": "select", "id": "color_scheme", "label": "Color scheme", "options": [
+      { "value": "light-glass", "label": "Light glass" },
+      { "value": "dark-glass", "label": "Dark glass" },
+      { "value": "accent-glass", "label": "Accent glass" }
+    ], "default": "light-glass" }
+  ],
+  "blocks": [],
+  "presets": [{ "name": "Main article" }]
+}
+{% endschema %}

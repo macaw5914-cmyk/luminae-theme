@@ -1,0 +1,24 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content"
+    },
+    "sections": {
+      "announcement_bar": "Announcement bar",
+      "header": "Header",
+      "hero_fullbleed": "Hero",
+      "collection_grid": "Collection grid",
+      "featured_product": "Featured product",
+      "testimonials": "Testimonials",
+      "marquee_brands": "Brand marquee",
+      "newsletter": "Newsletter",
+      "rich_text": "Rich text",
+      "footer": "Footer"
+    }
+  },
+  "cart": {
+    "title": "Your cart",
+    "checkout": "Checkout",
+    "empty": "Your cart is empty"
+  }
+}

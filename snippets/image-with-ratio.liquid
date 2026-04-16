@@ -1,0 +1,3 @@
+<div class="image-with-ratio" style="padding-top: {{ ratio | default: '56.25%' }};">
+  <img src="{{ image | image_url: width: width }}" alt="{{ alt }}" loading="lazy" />
+</div>
